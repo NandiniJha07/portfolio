@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nandini Jha - Aspiring AI & Computer Science Developer. View portfolio, skills, projects, and learning journey.">
+  <title>Nandini Jha | Developer Portfolio</title>
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom tailwind configuration for dark tech theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#0a0a0c',
+            brandDarkCard: '#121217',
+            brandDarkCardHover: '#181822',
+            brandPurple: '#8b5cf6',
+            brandCyan: '#06b6d4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-brandDark text-slate-100 antialiased selection:bg-violet-600/30 selection:text-violet-200">
+
+  <!-- Interactive Starry Canvas Background -->
+  <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+  <!-- Radial Mouse Follower Glow (Desktop only via CSS) -->
+  <div class="cursor-glow"></div>
+
+  <!-- STICKY NAVBAR -->
+  <header>
+    <nav class="fixed top-0 left-0 w-full z-50 border-b border-transparent transition-all duration-300 py-4 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="#home" class="text-xl font-bold font-heading tracking-tight flex items-center gap-2 group">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-400 flex items-center justify-center text-white text-base shadow-lg shadow-violet-500/10 group-hover:scale-105 transition-transform">N</span>
+          <span class="text-white group-hover:text-violet-400 transition-colors">Nandini Jha</span>
+        </a>
+
+        <!-- Desktop Navigation Items -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm text-violet-400 font-medium hover:text-white transition-colors duration-200">Home</a>
+          <a href="#about" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200">About</a>
+          <a href="#skills" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200">Skills</a>
+          <a href="#projects" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200">Projects</a>
+          <a href="#journey" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200">Journey</a>
+          <a href="#goals" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200">Goals</a>
+          <a href="#contact" class="nav-link text-sm text-slate-400 hover:text-white transition-colors duration-200">Contact</a>
+        </div>
+
+        <!-- Right Side CTA / Contact Link -->
+        <div class="hidden md:flex">
+          <a href="#contact" class="text-xs font-semibold uppercase tracking-wider py-2.5 px-5 rounded-full border border-slate-700 bg-brandDarkCard hover:bg-slate-900 hover:border-violet-500/50 hover:text-violet-400 hover:shadow-lg hover:shadow-violet-500/5 transition-all duration-300">
+            Let's Connect
+          </a>
+        </div>
+
+        <!-- Mobile Menu Trigger -->
+        <button id="menu-btn" class="md:hidden flex items-center justify-center p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors focus:outline-none" aria-label="Toggle Navigation Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path class="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Slide-Out Menu -->
+      <div id="mobile-menu" class="hidden md:hidden w-full absolute top-full left-0 bg-brandDark/95 border-b border-white/5 backdrop-blur-lg px-6 py-6 flex flex-col gap-4 text-center shadow-2xl">
+        <a href="#home" class="py-2.5 text-slate-300 hover:text-violet-400 text-sm font-medium">Home</a>
+        <a href="#about" class="py-2.5 text-slate-300 hover:text-violet-400 text-sm font-medium">About</a>
+        <a href="#skills" class="py-2.5 text-slate-300 hover:text-violet-400 text-sm font-medium">Skills</a>
+        <a href="#projects" class="py-2.5 text-slate-300 hover:text-violet-400 text-sm font-medium">Projects</a>
+        <a href="#journey" class="py-2.5 text-slate-300 hover:text-violet-400 text-sm font-medium">Journey</a>
+        <a href="#goals" class="py-2.5 text-slate-300 hover:text-violet-400 text-sm font-medium">Goals</a>
+        <a href="#contact" class="py-2.5 text-slate-300 hover:text-violet-400 text-sm font-medium">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-32">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-[80vh] flex flex-col justify-center py-16 md:py-24">
+      <div class="max-w-4xl">
+        
+        <!-- Status Badge -->
+        <div class="hero-element inline-flex items-center gap-2 bg-slate-900/60 border border-slate-800 rounded-full px-4.5 py-1.5 mb-8 text-xs font-mono font-medium tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 status-pulse"></span>
+          <span class="text-slate-300">Currently learning &bull; Building &bull; Exploring AI</span>
+        </div>
+
+        <!-- Introduction Title -->
+        <h2 class="hero-element text-sm uppercase tracking-widest text-slate-400/90 font-mono font-semibold mb-3">Hi, my name is</h2>
+        <h1 class="hero-element text-5xl md:text-7xl font-bold font-heading mb-4 text-gradient-electric tracking-tight">
+          Nandini Jha.
+        </h1>
+        <h3 class="hero-element text-2xl md:text-4xl font-semibold font-heading text-slate-400 mb-6">
+          Aspiring AI & Computer Science Developer
+        </h3>
+        
+        <!-- Bio Summary -->
+        <p class="hero-element text-slate-400 text-base md:text-lg max-w-2xl leading-relaxed mb-10">
+          I am a dedicated student deeply interested in computer science, machine learning algorithms, and engineering intelligent software. I focus on developing clean, well-optimized projects that solve practical problems.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="hero-element flex flex-wrap gap-4 items-center">
+          <a href="#projects" class="inline-flex items-center gap-2 px-6.5 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-violet-500/10">
+            View My Projects
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center px-6.5 py-3.5 rounded-xl border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white font-semibold text-sm bg-brandDarkCard/45 hover:bg-slate-900 transition-colors duration-200">
+            Contact Me
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="border-slate-900">
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24">
+      <!-- Section Title -->
+      <div class="section-header max-w-3xl mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4 text-white">01. About Me</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-400 rounded-full"></div>
+      </div>
+
+      <!-- About Info Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Details Column -->
+        <div class="lg:col-span-7 space-y-6 text-slate-400 text-base leading-relaxed">
+          <p>
+            I am a student specializing in Computer Science with a strong curiosity for artificial intelligence. My technical journey began with understanding foundational software algorithms, which quickly evolved into an obsession with how machine learning models analyze complex data.
+          </p>
+          <p>
+            I enjoy building tools that bridge code and usability. Whether it is scripting a model to classify handwritten digits or designing highly responsive modern user interfaces, I approach projects with clean structure and attention to detail.
+          </p>
+          <p>
+            Currently, I am expanding my skills in deep learning, studying neural network architectures, and building web extensions that implement generative APIs.
+          </p>
+          
+          <!-- Interests list tags -->
+          <div class="pt-4">
+            <h4 class="text-sm font-semibold font-mono text-white mb-4 uppercase tracking-wider">Interests:</h4>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="text-xs bg-slate-950/60 border border-slate-800/80 px-3 py-1.5 rounded-lg text-slate-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Artificial Intelligence</span>
+              <span class="text-xs bg-slate-950/60 border border-slate-800/80 px-3 py-1.5 rounded-lg text-slate-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Computer Science</span>
+              <span class="text-xs bg-slate-950/60 border border-slate-800/80 px-3 py-1.5 rounded-lg text-slate-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Programming</span>
+              <span class="text-xs bg-slate-950/60 border border-slate-800/80 px-3 py-1.5 rounded-lg text-slate-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Modern Technology</span>
+              <span class="text-xs bg-slate-950/60 border border-slate-800/80 px-3 py-1.5 rounded-lg text-slate-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>Language Learning</span>
+              <span class="text-xs bg-slate-950/60 border border-slate-800/80 px-3 py-1.5 rounded-lg text-slate-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Building Products</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics Grid Cards (Animated via GSAP triggers) -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          
+          <div class="about-card glass-panel rounded-2xl p-6 border border-white/5 hover:border-violet-500/30 transition-all duration-300">
+            <h3 class="stat-num text-3xl md:text-4xl font-bold font-heading text-violet-400 mb-1" data-target="4" data-suffix="+">0+</h3>
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-mono font-medium">Projects Built</p>
+          </div>
+
+          <div class="about-card glass-panel rounded-2xl p-6 border border-white/5 hover:border-cyan-500/30 transition-all duration-300">
+            <h3 class="stat-num text-3xl md:text-4xl font-bold font-heading text-cyan-400 mb-1" data-target="12" data-suffix="+">0+</h3>
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-mono font-medium">Tech Explored</p>
+          </div>
+
+          <div class="about-card glass-panel rounded-2xl p-6 border border-white/5 hover:border-violet-500/30 transition-all duration-300">
+            <h3 class="stat-num text-3xl md:text-4xl font-bold font-heading text-violet-400 mb-1" data-target="2" data-suffix="">0</h3>
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-mono font-medium">Languages Spoken</p>
+          </div>
+
+          <div class="about-card glass-panel rounded-2xl p-6 border border-white/5 hover:border-cyan-500/30 transition-all duration-300">
+            <h3 class="stat-num text-3xl md:text-4xl font-bold font-heading text-cyan-400 mb-1" data-target="3" data-suffix="+">0+</h3>
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-mono font-medium">Years Coding</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="border-slate-900">
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24">
+      <!-- Section Title -->
+      <div class="section-header max-w-3xl mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4 text-white">02. Skills & Stack</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-400 rounded-full"></div>
+      </div>
+
+      <!-- Skills Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Programming -->
+        <div class="skill-group glow-card glass-panel rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-violet-600/10 border border-violet-500/25 flex items-center justify-center text-violet-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">Programming</h3>
+          </div>
+          <ul class="space-y-3 font-mono text-sm text-slate-400">
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>Python</span> <span class="text-xs text-slate-600">Advanced</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>Java</span> <span class="text-xs text-slate-600">Intermediate</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>C++</span> <span class="text-xs text-slate-600">Familiar</span></li>
+            <li class="flex items-center justify-between pb-1"><span>JavaScript</span> <span class="text-xs text-slate-600">Intermediate</span></li>
+          </ul>
+        </div>
+
+        <!-- AI / Machine Learning -->
+        <div class="skill-group glow-card glass-panel rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-cyan-600/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">AI & Machine Learning</h3>
+          </div>
+          <ul class="space-y-3 font-mono text-sm text-slate-400">
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>PyTorch</span> <span class="text-xs text-slate-600">Intermediate</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>TensorFlow</span> <span class="text-xs text-slate-600">Familiar</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>Neural Networks</span> <span class="text-xs text-slate-600">Conceptual</span></li>
+            <li class="flex items-center justify-between pb-1"><span>Data Analysis (Pandas)</span> <span class="text-xs text-slate-600">Intermediate</span></li>
+          </ul>
+        </div>
+
+        <!-- Web Development -->
+        <div class="skill-group glow-card glass-panel rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-violet-600/10 border border-violet-500/25 flex items-center justify-center text-violet-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">Web Development</h3>
+          </div>
+          <ul class="space-y-3 font-mono text-sm text-slate-400">
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>HTML5 / CSS3</span> <span class="text-xs text-slate-600">Advanced</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>Tailwind CSS</span> <span class="text-xs text-slate-600">Advanced</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>JavaScript (ES6+)</span> <span class="text-xs text-slate-600">Intermediate</span></li>
+            <li class="flex items-center justify-between pb-1"><span>API Integrations</span> <span class="text-xs text-slate-600">Intermediate</span></li>
+          </ul>
+        </div>
+
+        <!-- Tools -->
+        <div class="skill-group glow-card glass-panel rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-cyan-600/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">Tools</h3>
+          </div>
+          <ul class="space-y-3 font-mono text-sm text-slate-400">
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>VS Code</span> <span class="text-xs text-slate-600">Daily Use</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>Git & GitHub</span> <span class="text-xs text-slate-600">Intermediate</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>Google Colab</span> <span class="text-xs text-slate-600">Intermediate</span></li>
+            <li class="flex items-center justify-between pb-1"><span>Linux / CLI</span> <span class="text-xs text-slate-600">Familiar</span></li>
+          </ul>
+        </div>
+
+        <!-- Languages -->
+        <div class="skill-group glow-card glass-panel rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-violet-600/10 border border-violet-500/25 flex items-center justify-center text-violet-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5c-.313 1.565-.964 3.056-1.928 4.4M6.412 9a11.95 11.95 0 003.541 4.1m-3.541-4.1C6.012 9.87 5.067 10.74 4 11.455"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading">Languages</h3>
+          </div>
+          <ul class="space-y-3 font-mono text-sm text-slate-400">
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>English</span> <span class="text-xs text-slate-600">Fluent</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>Hindi</span> <span class="text-xs text-slate-600">Native</span></li>
+            <li class="flex items-center justify-between border-b border-slate-900 pb-2"><span>Spanish</span> <span class="text-xs text-slate-600">Learning</span></li>
+            <li class="flex items-center justify-between pb-1"><span>French</span> <span class="text-xs text-slate-600">Placeholder</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="border-slate-900">
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-24">
+      <!-- Section Header -->
+      <div class="section-header max-w-3xl mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4 text-white">03. My Projects</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-400 rounded-full"></div>
+        </div>
+
+        <!-- Dynamic Filter Controls -->
+        <div class="flex flex-wrap gap-2 text-sm font-mono border border-slate-800 bg-brandDarkCard/40 p-1.5 rounded-2xl w-fit">
+          <button data-filter="all" class="filter-btn bg-violet-600 text-white px-4 py-2 rounded-xl transition-all duration-200">All</button>
+          <button data-filter="ai" class="filter-btn text-slate-400 hover:text-white px-4 py-2 rounded-xl transition-all duration-200">AI</button>
+          <button data-filter="web" class="filter-btn text-slate-400 hover:text-white px-4 py-2 rounded-xl transition-all duration-200">Web</button>
+          <button data-filter="programming" class="filter-btn text-slate-400 hover:text-white px-4 py-2 rounded-xl transition-all duration-200">Programming</button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Rendered Dynamically in main.js -->
+      </div>
+    </section>
+
+    <hr class="border-slate-900">
+
+    <!-- TIMELINE JOURNEY SECTION -->
+    <section id="journey" class="py-24">
+      <!-- Section Title -->
+      <div class="section-header max-w-3xl mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4 text-white">04. Learning Journey</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-400 rounded-full"></div>
+      </div>
+
+      <!-- Vertical Timeline Wrapper -->
+      <div class="relative max-w-4xl mx-auto">
+        
+        <!-- Central Timeline Track -->
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line -translate-x-1/2 opacity-30"></div>
+
+        <!-- Entry 1: Current Education -->
+        <div class="relative flex flex-col md:flex-row md:justify-start items-start md:items-center mb-16 w-full group">
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-slate-800 border-2 border-cyan-400 -translate-x-1/2 z-10 timeline-node transition-colors duration-300"></div>
+          
+          <div class="w-full md:w-5/12 pl-12 md:pl-0 md:pr-12 md:text-right timeline-card">
+            <span class="inline-block text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest mb-1.5">2025 - Present</span>
+            <div class="glass-panel border border-white/5 rounded-2xl p-6 hover:border-cyan-400/20 transition-all duration-300">
+              <h3 class="text-lg font-bold text-white font-heading mb-1.5">Computer Science Studies</h3>
+              <p class="text-xs font-mono text-slate-500 mb-3">Academic Institution (Placeholder)</p>
+              <p class="text-sm text-slate-400 leading-relaxed">Focusing on foundational software principles, data structures, algorithm optimization, and computing theory.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entry 2: Programming Beginning -->
+        <div class="relative flex flex-col md:flex-row md:justify-end items-start md:items-center mb-16 w-full group">
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-slate-800 border-2 border-violet-500 -translate-x-1/2 z-10 timeline-node transition-colors duration-300"></div>
+          
+          <div class="w-full md:w-5/12 pl-12 md:pl-12 md:pr-0 timeline-card">
+            <span class="inline-block text-xs font-mono font-bold text-violet-400 uppercase tracking-widest mb-1.5">2024</span>
+            <div class="glass-panel border border-white/5 rounded-2xl p-6 hover:border-violet-500/20 transition-all duration-300">
+              <h3 class="text-lg font-bold text-white font-heading mb-1.5">Programming Fundamentals</h3>
+              <p class="text-xs font-mono text-slate-500 mb-3">Self-paced & Guided Curriculums</p>
+              <p class="text-sm text-slate-400 leading-relaxed">Learned Python, object-oriented concepts, command line interfaces, and built simple logic-driven scripts.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entry 3: AI Learning Deep Dive -->
+        <div class="relative flex flex-col md:flex-row md:justify-start items-start md:items-center mb-16 w-full group">
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-slate-800 border-2 border-cyan-400 -translate-x-1/2 z-10 timeline-node transition-colors duration-300"></div>
+          
+          <div class="w-full md:w-5/12 pl-12 md:pl-0 md:pr-12 md:text-right timeline-card">
+            <span class="inline-block text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest mb-1.5">Late 2024 - 2025</span>
+            <div class="glass-panel border border-white/5 rounded-2xl p-6 hover:border-cyan-400/20 transition-all duration-300">
+              <h3 class="text-lg font-bold text-white font-heading mb-1.5">Entering Artificial Intelligence</h3>
+              <p class="text-xs font-mono text-slate-500 mb-3">Online Courses & Personal Research</p>
+              <p class="text-sm text-slate-400 leading-relaxed">Discovered linear algebra concepts, gradient descent, PyTorch, and built feedforward networks for classification.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entry 4: Future Aims -->
+        <div class="relative flex flex-col md:flex-row md:justify-end items-start md:items-center w-full group">
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-slate-800 border-2 border-violet-500 -translate-x-1/2 z-10 timeline-node transition-colors duration-300"></div>
+          
+          <div class="w-full md:w-5/12 pl-12 md:pl-12 md:pr-0 timeline-card">
+            <span class="inline-block text-xs font-mono font-bold text-violet-400 uppercase tracking-widest mb-1.5">2026 & Beyond</span>
+            <div class="glass-panel border border-white/5 rounded-2xl p-6 hover:border-violet-500/20 transition-all duration-300">
+              <h3 class="text-lg font-bold text-white font-heading mb-1.5">Future Goals</h3>
+              <p class="text-xs font-mono text-slate-500 mb-3">Next Steps</p>
+              <p class="text-sm text-slate-400 leading-relaxed">Securing developer internships, pursuing university opportunities, and working on large-scale open-source AI projects.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="border-slate-900">
+
+    <!-- GOALS SECTION -->
+    <section id="goals" class="py-24 cyber-grid">
+      <!-- Section Title -->
+      <div class="section-header max-w-3xl mb-16 relative z-10">
+        <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4 text-white">05. Where I'm Going</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-400 rounded-full"></div>
+      </div>
+
+      <!-- Cyber Grid Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+        
+        <!-- Goal item 1 -->
+        <div class="goal-item glass-panel rounded-2xl p-8 border border-violet-500/10 hover:border-violet-500/40 hover:-translate-y-1 transition-all duration-300">
+          <span class="text-3xl mb-4 block">🤖</span>
+          <h3 class="text-xl font-bold text-white font-heading mb-3">AI Specialization</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Complete structured training on transformers, neural network engineering, and large language models.</p>
+        </div>
+
+        <!-- Goal item 2 -->
+        <div class="goal-item glass-panel rounded-2xl p-8 border border-cyan-500/10 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300">
+          <span class="text-3xl mb-4 block">🎓</span>
+          <h3 class="text-xl font-bold text-white font-heading mb-3">University Aspiration</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Gain admission to a top-tier Computer Science program to pursue academic research in machine learning.</p>
+        </div>
+
+        <!-- Goal item 3 -->
+        <div class="goal-item glass-panel rounded-2xl p-8 border border-violet-500/10 hover:border-violet-500/40 hover:-translate-y-1 transition-all duration-300">
+          <span class="text-3xl mb-4 block">💼</span>
+          <h3 class="text-xl font-bold text-white font-heading mb-3">AI & Dev Internships</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Secure internships inside technical organizations to experience building production-level systems.</p>
+        </div>
+
+        <!-- Goal item 4 -->
+        <div class="goal-item glass-panel rounded-2xl p-8 border border-cyan-500/10 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300">
+          <span class="text-3xl mb-4 block">🌎</span>
+          <h3 class="text-xl font-bold text-white font-heading mb-3">Open Source Dev</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Collaborate on public developer tools, libraries, and frameworks that simplify machine learning access.</p>
+        </div>
+
+        <!-- Goal item 5 -->
+        <div class="goal-item glass-panel rounded-2xl p-8 border border-violet-500/10 hover:border-violet-500/40 hover:-translate-y-1 transition-all duration-300">
+          <span class="text-3xl mb-4 block">📈</span>
+          <h3 class="text-xl font-bold text-white font-heading mb-3">Continuous Growth</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Establish a strict learning loop of building projects, writing code daily, and digesting academic papers.</p>
+        </div>
+
+        <!-- Goal item 6 -->
+        <div class="goal-item glass-panel rounded-2xl p-8 border border-cyan-500/10 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300">
+          <span class="text-3xl mb-4 block">🧠</span>
+          <h3 class="text-xl font-bold text-white font-heading mb-3">Useful Tech Products</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Build practical micro-SaaS or tools that integrate neural networks to improve everyday user productivity.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="border-slate-900">
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24">
+      <!-- Section Title -->
+      <div class="section-header max-w-3xl mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4 text-white">06. Contact</h2>
+        <div class="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-400 rounded-full"></div>
+      </div>
+
+      <!-- Contact Layout Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Info Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <h3 class="text-2xl font-bold text-white font-heading">Let's discuss technology, AI, or project collaborations.</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            I am always interested in learning from other developers, collaborating on AI experiments, or exploring academic pathways. Reach out via email or connect with me on socials!
+          </p>
+
+          <!-- Contact Details -->
+          <div class="space-y-4 pt-6 font-mono text-sm">
+            <div class="flex items-center gap-3">
+              <span class="text-violet-400">Email:</span>
+              <a href="mailto:nandinijha.placeholder@example.com" class="text-slate-300 hover:text-white transition-colors">nandinijha.placeholder@example.com</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-cyan-400">GitHub:</span>
+              <a href="https://github.com/nandinijha-placeholder" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors">github.com/nandinijha-placeholder</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-violet-400">LinkedIn:</span>
+              <a href="https://linkedin.com/in/nandinijha-placeholder" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors">linkedin.com/in/nandinijha-placeholder</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="lg:col-span-7">
+          <div class="glass-panel border border-white/5 rounded-2xl p-8 relative">
+            
+            <!-- Toast notification when form sent (Dynamic) -->
+            <div id="form-feedback" class="hidden absolute inset-0 bg-brandDark/95 backdrop-blur-md rounded-2xl items-center justify-center flex-col text-center p-6 z-20">
+              <div class="w-16 h-16 rounded-full bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-400 mb-4 animate-bounce">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h4 class="text-xl font-bold font-heading text-white mb-2">Message Sent Successfully!</h4>
+              <p class="text-slate-400 text-sm max-w-sm">Thank you for reaching out, Nandini will review your message and reply as soon as possible.</p>
+            </div>
+
+            <!-- Form -->
+            <form id="contact-form" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Name -->
+                <div>
+                  <label for="name" class="block text-xs uppercase tracking-wider text-slate-400 font-mono font-medium mb-2">Name</label>
+                  <input type="text" id="name" name="name" required class="w-full bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500/80 transition-colors duration-200 text-sm" placeholder="Your name">
+                </div>
+                <!-- Email -->
+                <div>
+                  <label for="email" class="block text-xs uppercase tracking-wider text-slate-400 font-mono font-medium mb-2">Email</label>
+                  <input type="email" id="email" name="email" required class="w-full bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500/80 transition-colors duration-200 text-sm" placeholder="your.email@example.com">
+                </div>
+              </div>
+              
+              <!-- Message -->
+              <div>
+                <label for="message" class="block text-xs uppercase tracking-wider text-slate-400 font-mono font-medium mb-2">Message</label>
+                <textarea id="message" name="message" rows="5" required class="w-full bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500/80 transition-colors duration-200 text-sm" placeholder="Hello Nandini, let's collaborate on..."></textarea>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm transition-colors duration-200">
+                Send Message
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brandDark/80 border-t border-slate-900 py-12 px-6 md:px-12 mt-12 relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- Signature -->
+      <div class="text-center md:text-left">
+        <h4 class="font-bold font-heading text-lg text-white">Nandini Jha</h4>
+        <p class="text-xs text-slate-500 mt-1 font-mono">Building tech for a better future.</p>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/nandinijha-placeholder" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-white transition-colors" aria-label="GitHub">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/nandinijha-placeholder" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-white transition-colors" aria-label="LinkedIn">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="mailto:nandinijha.placeholder@example.com" class="text-slate-500 hover:text-white transition-colors" aria-label="Email">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="text-center md:text-right text-xs text-slate-600 font-mono">
+        &copy; 2026 Nandini Jha. All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="back-to-top" class="hidden fixed bottom-8 right-8 z-40 bg-slate-900 border border-slate-800 text-slate-300 hover:text-white p-3 rounded-full hover:border-violet-500/50 shadow-2xl transition-all duration-300 cursor-pointer focus:outline-none" aria-label="Scroll back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+
+  <!-- GSAP Core Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- GSAP ScrollTrigger Plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Star Canvas Background Script -->
+  <script src="assets/js/canvas-background.js"></script>
+  <!-- App Main Interactivity Script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
